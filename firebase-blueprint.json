@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe chess player profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "rating": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "losses": {
+          "type": "number"
+        },
+        "draws": {
+          "type": "number"
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["beginner", "casual", "tactician", "master"]
+        },
+        "favoriteStyle": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "preferredPace": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "onboarded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "rating",
+        "gamesPlayed",
+        "wins",
+        "losses",
+        "draws",
+        "experienceLevel",
+        "favoriteStyle",
+        "preferredPace",
+        "onboarded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChessGame": {
+      "title": "ChessGame",
+      "description": "Real-time multiplayer chess match between two friends.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "whiteId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "whiteName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "blackId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "blackName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "participantIds": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "active", "finished", "aborted"]
+        },
+        "fen": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 120
+        },
+        "pgn": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "movesText": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "moveCount": {
+          "type": "number"
+        },
+        "lastMove": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "turn": {
+          "type": "string",
+          "enum": ["w", "b"]
+        },
+        "timeControlSeconds": {
+          "type": "number"
+        },
+        "incrementSeconds": {
+          "type": "number"
+        },
+        "whiteTimeMs": {
+          "type": "number"
+        },
+        "blackTimeMs": {
+          "type": "number"
+        },
+        "lastMoveAtMs": {
+          "type": "number"
+        },
+        "winner": {
+          "type": "string",
+          "enum": ["w", "b", "draw", ""]
+        },
+        "resultReason": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "drawOfferBy": {
+          "type": "string",
+          "enum": ["w", "b", ""]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "creatorId",
+        "whiteId",
+        "whiteName",
+        "blackId",
+        "blackName",
+        "participantIds",
+        "status",
+        "fen",
+        "pgn",
+        "movesText",
+        "moveCount",
+        "lastMove",
+        "turn",
+        "timeControlSeconds",
+        "incrementSeconds",
+        "whiteTimeMs",
+        "blackTimeMs",
+        "lastMoveAtMs",
+        "winner",
+        "resultReason",
+        "drawOfferBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameHistoryItem": {
+      "title": "GameHistoryItem",
+      "description": "Archived chess match record for a player.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ai", "friend", "local"]
+        },
+        "opponentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "playerColor": {
+          "type": "string",
+          "enum": ["w", "b"]
+        },
+        "result": {
+          "type": "string",
+          "enum": ["win", "loss", "draw"]
+        },
+        "resultReason": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "pgn": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "finalFen": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 120
+        },
+        "moveCount": {
+          "type": "number"
+        },
+        "stockfishLevel": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "mode",
+        "opponentName",
+        "playerColor",
+        "result",
+        "resultReason",
+        "pgn",
+        "finalFen",
+        "moveCount",
+        "stockfishLevel",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe player profiles keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/GameHistoryItem" },
+      "description": "Saved game archive entries owned by the player."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/ChessGame" },
+      "description": "Live multiplayer friend chess matches keyed by invite code."
+    }
+  }
+}

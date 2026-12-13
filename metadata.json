@@ -1,0 +1,6 @@
+{
+  "name": "pawnschess",
+  "description": "Minimal orange-and-black chess platform to play friends online, challenge Stockfish AI, and analyze games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

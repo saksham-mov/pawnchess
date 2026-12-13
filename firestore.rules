@@ -1,0 +1,299 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'photoURL', 'rating',
+        'gamesPlayed', 'wins', 'losses', 'draws',
+        'experienceLevel', 'favoriteStyle', 'preferredPace', 'onboarded',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'displayName', 'photoURL', 'rating',
+        'gamesPlayed', 'wins', 'losses', 'draws',
+        'experienceLevel', 'favoriteStyle', 'preferredPace', 'onboarded',
+        'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+      data.photoURL is string && data.photoURL.size() <= 512 &&
+      data.rating is number && data.rating >= 100 && data.rating <= 4000 &&
+      data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000 &&
+      data.wins is int && data.wins >= 0 && data.wins <= 1000000 &&
+      data.losses is int && data.losses >= 0 && data.losses <= 1000000 &&
+      data.draws is int && data.draws >= 0 && data.draws <= 1000000 &&
+      data.experienceLevel in ['beginner', 'casual', 'tactician', 'master'] &&
+      data.favoriteStyle is string && data.favoriteStyle.size() <= 40 &&
+      data.preferredPace is string && data.preferredPace.size() <= 24 &&
+      data.onboarded is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidChessGame(data) {
+      return data.keys().hasAll([
+        'code', 'creatorId', 'whiteId', 'whiteName', 'blackId', 'blackName',
+        'participantIds', 'status', 'fen', 'pgn', 'movesText', 'moveCount',
+        'lastMove', 'turn', 'timeControlSeconds', 'incrementSeconds',
+        'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs', 'winner', 'resultReason',
+        'drawOfferBy', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'code', 'creatorId', 'whiteId', 'whiteName', 'blackId', 'blackName',
+        'participantIds', 'status', 'fen', 'pgn', 'movesText', 'moveCount',
+        'lastMove', 'turn', 'timeControlSeconds', 'incrementSeconds',
+        'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs', 'winner', 'resultReason',
+        'drawOfferBy', 'createdAt', 'updatedAt'
+      ]) &&
+      data.code is string && data.code.size() >= 4 && data.code.size() <= 16 && data.code.matches('^[A-Z0-9\\-]+$') &&
+      isValidId(data.creatorId) &&
+      data.whiteId is string && data.whiteId.size() <= 128 &&
+      data.whiteName is string && data.whiteName.size() <= 60 &&
+      data.blackId is string && data.blackId.size() <= 128 &&
+      data.blackName is string && data.blackName.size() <= 60 &&
+      data.participantIds is list && data.participantIds.size() >= 1 && data.participantIds.size() <= 2 &&
+      data.participantIds[0] is string && isValidId(data.participantIds[0]) &&
+      (data.participantIds.size() == 1 || (data.participantIds[1] is string && isValidId(data.participantIds[1]))) &&
+      data.status in ['waiting', 'active', 'finished', 'aborted'] &&
+      data.fen is string && data.fen.size() >= 10 && data.fen.size() <= 120 &&
+      data.pgn is string && data.pgn.size() <= 8000 &&
+      data.movesText is string && data.movesText.size() <= 4000 &&
+      data.moveCount is int && data.moveCount >= 0 && data.moveCount <= 1000 &&
+      data.lastMove is string && data.lastMove.size() <= 10 &&
+      data.turn in ['w', 'b'] &&
+      data.timeControlSeconds is int && data.timeControlSeconds >= 0 && data.timeControlSeconds <= 10800 &&
+      data.incrementSeconds is int && data.incrementSeconds >= 0 && data.incrementSeconds <= 180 &&
+      data.whiteTimeMs is int && data.whiteTimeMs >= 0 && data.whiteTimeMs <= 10800000 &&
+      data.blackTimeMs is int && data.blackTimeMs >= 0 && data.blackTimeMs <= 10800000 &&
+      data.lastMoveAtMs is int && data.lastMoveAtMs >= 0 &&
+      data.winner in ['w', 'b', 'draw', ''] &&
+      data.resultReason is string && data.resultReason.size() <= 60 &&
+      data.drawOfferBy in ['w', 'b', ''] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidHistoryItem(data) {
+      return data.keys().hasAll([
+        'ownerId', 'mode', 'opponentName', 'playerColor', 'result',
+        'resultReason', 'pgn', 'finalFen', 'moveCount', 'stockfishLevel', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'mode', 'opponentName', 'playerColor', 'result',
+        'resultReason', 'pgn', 'finalFen', 'moveCount', 'stockfishLevel', 'createdAt'
+      ]) &&
+      isValidId(data.ownerId) &&
+      data.mode in ['ai', 'friend', 'local'] &&
+      data.opponentName is string && data.opponentName.size() >= 1 && data.opponentName.size() <= 60 &&
+      data.playerColor in ['w', 'b'] &&
+      data.result in ['win', 'loss', 'draw'] &&
+      data.resultReason is string && data.resultReason.size() <= 60 &&
+      data.pgn is string && data.pgn.size() <= 8000 &&
+      data.finalFen is string && data.finalFen.size() >= 10 && data.finalFen.size() <= 120 &&
+      data.moveCount is int && data.moveCount >= 0 && data.moveCount <= 1000 &&
+      data.stockfishLevel is int && data.stockfishLevel >= 0 && data.stockfishLevel <= 20 &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'rating', 'gamesPlayed', 'wins', 'losses', 'draws',
+          'experienceLevel', 'favoriteStyle', 'preferredPace', 'onboarded', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/history/{historyId} ---
+      match /history/{historyId} {
+        allow get: if isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(historyId) &&
+          existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) &&
+          resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(historyId) &&
+          isValidHistoryItem(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if false;
+        allow delete: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(historyId) &&
+          existing().ownerId == request.auth.uid;
+      }
+    }
+
+    // --- Collection: /games/{gameId} ---
+    match /games/{gameId} {
+      function isGameParticipant() {
+        return request.auth.uid in existing().participantIds;
+      }
+
+      function isJoinAction() {
+        return existing().status == 'waiting' &&
+          incoming().status == 'active' &&
+          !isGameParticipant() &&
+          incoming().participantIds.size() == 2 &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'whiteId', 'whiteName', 'blackId', 'blackName',
+            'participantIds', 'status', 'lastMoveAtMs', 'updatedAt'
+          ]) &&
+          (
+            (existing().blackId == '' &&
+             incoming().blackId == request.auth.uid &&
+             incoming().blackName.size() >= 1 &&
+             incoming().whiteId == existing().whiteId &&
+             incoming().whiteName == existing().whiteName &&
+             existing().whiteId in incoming().participantIds &&
+             request.auth.uid in incoming().participantIds) ||
+            (existing().whiteId == '' &&
+             incoming().whiteId == request.auth.uid &&
+             incoming().whiteName.size() >= 1 &&
+             incoming().blackId == existing().blackId &&
+             incoming().blackName == existing().blackName &&
+             existing().blackId in incoming().participantIds &&
+             request.auth.uid in incoming().participantIds)
+          );
+      }
+
+      function isPlayMoveAction() {
+        return existing().status == 'active' &&
+          isGameParticipant() &&
+          incoming().status in ['active', 'finished'] &&
+          (
+            (incoming().status == 'active' && incoming().winner == '') ||
+            (incoming().status == 'finished' && incoming().winner in ['w', 'b', 'draw'])
+          ) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fen', 'pgn', 'movesText', 'moveCount', 'lastMove', 'turn',
+            'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs', 'status',
+            'winner', 'resultReason', 'drawOfferBy', 'updatedAt'
+          ]) &&
+          (
+            (existing().turn == 'w' && existing().whiteId == request.auth.uid && incoming().turn == 'b') ||
+            (existing().turn == 'b' && existing().blackId == request.auth.uid && incoming().turn == 'w')
+          );
+      }
+
+      function isDrawOfferAction() {
+        return existing().status == 'active' &&
+          isGameParticipant() &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['drawOfferBy', 'updatedAt']);
+      }
+
+      function isFinishMatchAction() {
+        return existing().status == 'active' &&
+          isGameParticipant() &&
+          incoming().status == 'finished' &&
+          incoming().winner in ['w', 'b', 'draw'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'winner', 'resultReason', 'drawOfferBy', 'updatedAt'
+          ]);
+      }
+
+      function isAbortAction() {
+        return existing().status == 'waiting' &&
+          existing().creatorId == request.auth.uid &&
+          incoming().status == 'aborted' &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'resultReason', 'updatedAt'
+          ]);
+      }
+
+      allow get: if isSignedIn() &&
+        isValidId(gameId) &&
+        (existing().status == 'waiting' || isGameParticipant());
+
+      allow list: if isSignedIn() &&
+        request.auth.uid in resource.data.participantIds;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(gameId) &&
+        isValidChessGame(incoming()) &&
+        incoming().creatorId == request.auth.uid &&
+        incoming().status == 'waiting' &&
+        incoming().participantIds.size() == 1 &&
+        incoming().participantIds[0] == request.auth.uid &&
+        incoming().moveCount == 0 &&
+        incoming().winner == '' &&
+        incoming().drawOfferBy == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().whiteId == request.auth.uid && incoming().blackId == '') ||
+          (incoming().blackId == request.auth.uid && incoming().whiteId == '')
+        );
+
+      allow update: if isVerifiedUser() &&
+        isValidId(gameId) &&
+        isValidChessGame(incoming()) &&
+        existing().status in ['waiting', 'active'] &&
+        incoming().creatorId == existing().creatorId &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isJoinAction() ||
+          isPlayMoveAction() ||
+          isDrawOfferAction() ||
+          isFinishMatchAction() ||
+          isAbortAction()
+        );
+
+      allow delete: if false;
+    }
+  }
+}
