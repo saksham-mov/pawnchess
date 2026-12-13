@@ -166,7 +166,7 @@ export function loadGameFromPgnOrFen(input: string): {
 } {
   const trimmed = input.trim();
   if (!trimmed) {
-    return { ok: false, fen: INITIAL_FEN, moves: [], error: 'Enter a FEN or PGN string.' };
+    return { ok: false, fen: INITIAL_FEN, moves: [], error: 'Paste a FEN position or PGN game first.' };
   }
 
   // Try FEN first if it looks like 6 space-separated FEN fields or has '/'
@@ -199,7 +199,7 @@ export function loadGameFromPgnOrFen(input: string): {
     }
     return { ok: true, fen: replay.fen(), moves };
   } catch {
-    return { ok: false, fen: INITIAL_FEN, moves: [], error: 'Invalid FEN or PGN notation.' };
+    return { ok: false, fen: INITIAL_FEN, moves: [], error: "That notation doesn't look valid. Check it and try again." };
   }
 }
 
@@ -417,12 +417,12 @@ export function createCustomBot(skillLevel: number, depth?: number): {
   return {
     id: 'custom-stockfish',
     name: `Stockfish (${rating})`,
-    title: `Custom · Lvl ${clampedSkill}`,
+    title: `Your Custom Opponent · Lvl ${clampedSkill}`,
     rating,
     skillLevel: clampedSkill,
     depth: clampedDepth,
     moveTimeMs: Math.min(1200, 260 + clampedDepth * 55),
-    styleNote: `Adjustable engine set to Skill ${clampedSkill}/20 at depth ${clampedDepth}.`,
+    styleNote: `Set the engine to Skill ${clampedSkill}/20 and depth ${clampedDepth}. You choose the chaos level.`,
     isCustom: true,
   };
 }

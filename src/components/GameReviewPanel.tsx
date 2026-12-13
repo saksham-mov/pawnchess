@@ -69,7 +69,7 @@ export function GameReviewPanel({
         <div className="flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-[#F97316]" />
           <span className="text-xs font-bold text-zinc-900 dark:text-white">
-            Game Review
+            Game Replay &amp; Review
           </span>
           {reviewRunning && (
             <span className="text-[11px] font-mono text-[#F97316] tabular-nums">
@@ -85,8 +85,8 @@ export function GameReviewPanel({
             className="px-2.5 py-1 rounded-md bg-[#F97316] text-black text-[11px] font-bold hover:bg-[#FB923C] transition-colors cursor-pointer"
           >
             {hasReviewData && reviewedCount === moves.length
-              ? 'Re-analyze'
-              : 'Run Game Review'}
+              ? 'Review Again'
+              : 'Review This Game'}
           </button>
         )}
       </div>
@@ -249,7 +249,7 @@ export function GameReviewPanel({
                   onClick={() => onPlayBestMove(currentReview.bestMoveUci)}
                   className="text-[11px] font-semibold text-[#EA580C] dark:text-[#FB923C] hover:underline shrink-0 cursor-pointer"
                 >
-                  Best: {currentReview.bestMoveSan}
+                  Best move: {currentReview.bestMoveSan}
                 </button>
               )}
           </div>

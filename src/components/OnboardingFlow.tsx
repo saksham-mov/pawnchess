@@ -57,11 +57,11 @@ export function OnboardingFlow({
       <main className="max-w-xl w-full mx-auto my-auto py-10 text-center space-y-7">
         <div className="space-y-3">
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white [text-wrap:balance]">
-            Play chess with friends &amp;{' '}
-            <span className="text-[#F97316]">Stockfish</span>
+            Your friends. Your rivals.{' '}
+            <span className="text-[#F97316]">Your next questionable move.</span>
           </h1>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
-            Clean orange-and-ivory or obsidian chess. Challenge Play Coach, master bots, invite friends, or review every move.
+            Play your people, challenge some seriously committed bots, or let Coach help you stop hanging pieces. All the chess, none of the boring.
           </p>
         </div>
 
@@ -70,10 +70,10 @@ export function OnboardingFlow({
           <div className="space-y-2.5 text-left">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-700 dark:text-[#D4D4D8]">
-                Choose your profile picture
+                Choose your chess alter ego
               </span>
               <span className="text-[11px] text-zinc-500 dark:text-[#8E8E98]">
-                {CHESS_AVATARS.find((a) => a.id === selectedAvatarId)?.label || 'Grandmaster'}
+                {CHESS_AVATARS.find((a) => a.id === selectedAvatarId)?.label || 'Crown Enthusiast'}
               </span>
             </div>
             <div className="grid grid-cols-4 sm:grid-cols-8 gap-2" data-testid="avatar-picker">
@@ -108,7 +108,7 @@ export function OnboardingFlow({
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-100 border border-zinc-300 text-sm font-semibold text-zinc-900 hover:border-[#F97316] dark:bg-[#1B1B22] dark:border-[#2E2E3A] dark:text-white dark:hover:border-[#F97316]/70 dark:hover:bg-[#22222B] disabled:opacity-60 transition-colors cursor-pointer"
             >
               <LogIn className="w-4 h-4 text-[#F97316]" />
-              {authBusy ? 'Please wait...' : 'Log In'}
+              {authBusy ? 'Getting you back to the board...' : 'Log In'}
             </button>
 
             <button
@@ -118,7 +118,7 @@ export function OnboardingFlow({
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#F97316] text-black text-sm font-bold hover:bg-[#FB923C] disabled:opacity-60 transition-colors cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
-              {authBusy ? 'Please wait...' : 'Sign Up'}
+              {authBusy ? 'Setting up your side of the board...' : 'Sign Up'}
             </button>
           </div>
 
@@ -133,15 +133,15 @@ export function OnboardingFlow({
               onClick={onPlayAsGuest}
               className="text-xs font-medium text-zinc-500 hover:text-[#EA580C] dark:text-[#8E8E98] dark:hover:text-[#FB923C] transition-colors cursor-pointer"
             >
-              Continue without signing in →
+              Just browsing? Play as a guest →
             </button>
           </div>
         </div>
       </main>
 
       <footer className="max-w-5xl w-full mx-auto text-xs text-zinc-500 dark:text-[#71717A] flex items-center justify-between gap-4">
-        <span>pawnschess</span>
-        <span>Built for Play Coach, friends &amp; Stockfish review</span>
+        <span>pawnschess · by ThePawnStars</span>
+        <span>Built for good games, friendly rivalries &amp; the occasional blunder.</span>
       </footer>
     </div>
   );

@@ -36,10 +36,20 @@ export function GameOverModal({
 
   const title =
     winner === 'draw'
-      ? 'Game Drawn'
+      ? "It's a Draw!"
       : winner === 'w'
-        ? `${whiteName} Wins`
-        : `${blackName} Wins`;
+        ? `${whiteName} Wins!`
+        : `${blackName} Wins!`;
+  const reasonLabel: Record<string, string> = {
+    checkmate: 'Checkmate',
+    stalemate: 'Stalemate',
+    'threefold repetition': 'Threefold repetition',
+    'insufficient material': 'Insufficient material',
+    '50-move rule': '50-move rule',
+    resignation: 'Resignation',
+    'draw by agreement': 'Draw by agreement',
+    'time expired': 'Time expired',
+  };
 
   return (
     <div
@@ -62,7 +72,7 @@ export function GameOverModal({
                 {title}
               </h2>
               <p className="text-xs text-zinc-500 dark:text-[#A1A1AA] capitalize">
-                {reason || 'Match completed'}
+                {reason ? reasonLabel[reason.toLowerCase()] || reason : 'Game complete'}
               </p>
             </div>
           </div>
@@ -79,7 +89,7 @@ export function GameOverModal({
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#101014] dark:border-[#22222A]">
             <div className="text-[11px] text-zinc-500 dark:text-[#8E8E98]">
-              Total Moves
+              Moves Played
             </div>
             <div className="font-mono text-lg font-bold text-zinc-900 dark:text-white tabular-nums">
               {Math.ceil(moveCount / 2)}
@@ -131,7 +141,7 @@ export function GameOverModal({
           >
             <Sparkles className="w-4 h-4" />
             {reviewRunning
-              ? 'Analyzing Moves...'
+              ? 'Reviewing the game...'
               : reviewSummary
                 ? 'Open Game Review'
                 : 'Review Game with Stockfish'}
@@ -153,7 +163,7 @@ export function GameOverModal({
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-900 hover:border-[#F97316]/60 dark:bg-[#1C1C24] dark:border-[#2C2C36] dark:text-white transition-colors cursor-pointer"
             >
               <Cpu className="w-3.5 h-3.5 text-[#F97316]" />
-              Analysis Board
+              Open Analysis Lab
             </button>
           </div>
         </div>

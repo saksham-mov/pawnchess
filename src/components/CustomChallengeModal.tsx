@@ -77,7 +77,7 @@ export function CustomChallengeModal({
     if (customFen.trim()) {
       const parsed = loadGameFromPgnOrFen(customFen);
       if (!parsed.ok) {
-        setError('Invalid custom FEN string. Clear it or paste a valid FEN.');
+        setError("That FEN doesn't look valid. Clear the field or check the notation and try again.");
         return;
       }
       startingFen = parsed.fen;
@@ -112,12 +112,12 @@ export function CustomChallengeModal({
           <div className="flex items-center gap-2">
             <Sliders className="w-5 h-5 text-[#F97316]" />
             <h2 id="custom-challenge-title" className="font-display text-lg font-bold text-zinc-900 dark:text-white">
-              Custom Challenge
+              Build Your Match
             </h2>
           </div>
           <button
             type="button"
-            aria-label="Close Custom Challenge"
+            aria-label="Close Build Your Match"
             onClick={onClose}
             className="p-1.5 rounded-lg text-[#8E8E98] hover:text-white hover:bg-[#1E1E26] cursor-pointer"
           >
@@ -136,7 +136,7 @@ export function CustomChallengeModal({
               }`}
             >
               <Bot className="w-4 h-4" />
-              Play a Bot
+              Challenge a Bot
             </button>
             <button
               type="button"
@@ -153,7 +153,7 @@ export function CustomChallengeModal({
           {target === 'bot' && (
             <div className="space-y-3">
               <span className="block text-xs font-semibold text-[#A1A1AA]">
-                Choose Bot Opponent
+                Choose Your Bot
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {BOT_PROFILES.map((bot) => (
@@ -182,7 +182,7 @@ export function CustomChallengeModal({
                       : 'bg-[#18181E] border-[#26262E] text-[#A1A1AA] hover:text-white'
                   }`}
                 >
-                  <div className="text-xs font-bold text-white">Custom Slider</div>
+                  <div className="text-xs font-bold text-white">Custom Bot Settings</div>
                   <div className="text-[11px] font-mono text-[#FB923C] tabular-nums">
                     {eloFromSkillLevel(customSkill)} Elo
                   </div>
@@ -227,7 +227,7 @@ export function CustomChallengeModal({
           {/* Side & Clock */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#A1A1AA]">Play As</span>
+              <span className="block text-xs font-semibold text-[#A1A1AA]">Choose Your Side</span>
               <div className="flex items-center gap-1 p-1 rounded-xl bg-[#18181E] border border-[#26262E]">
                 {(
                   [
@@ -254,7 +254,7 @@ export function CustomChallengeModal({
 
             <div className="space-y-1.5">
               <label htmlFor="custom-tc" className="block text-xs font-semibold text-[#A1A1AA]">
-                Time Control
+                Pick a Time Control
               </label>
               <select
                 id="custom-tc"
@@ -274,14 +274,14 @@ export function CustomChallengeModal({
           {target === 'bot' && (
             <div className="space-y-1.5">
               <label htmlFor="custom-fen-input" className="block text-xs font-semibold text-[#A1A1AA]">
-                Custom Starting FEN (optional)
+                Custom Starting Position (optional)
               </label>
               <input
                 id="custom-fen-input"
                 type="text"
                 value={customFen}
                 onChange={(e) => setCustomFen(e.target.value)}
-                placeholder="Leave blank for standard opening"
+                placeholder="Leave blank for the classic starting position."
                 className="w-full px-3 py-2 rounded-xl bg-[#0B0B0D] border border-[#26262E] text-xs font-mono text-white placeholder-[#52525B] focus:outline-none focus:border-[#F97316]"
               />
             </div>
@@ -307,7 +307,7 @@ export function CustomChallengeModal({
               ? busy
                 ? 'Creating Room...'
                 : 'Create Invite Room'
-              : 'Start Custom Match'}
+              : 'Start Match'}
           </button>
         </div>
       </form>

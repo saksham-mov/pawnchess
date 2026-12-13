@@ -111,7 +111,7 @@ export function ProfileDashboard({
               onClick={() => onPlayBot(BOT_PROFILES[1])}
               className="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Play Bots
+              Challenge a Bot
             </button>
             <button
               type="button"
@@ -125,14 +125,14 @@ export function ProfileDashboard({
               onClick={onOpenCustomChallenge}
               className="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Custom Challenge
+              Custom Match
             </button>
             <button
               type="button"
               onClick={() => onStartMode('analysis')}
               className="hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Analysis
+              Analysis Lab
             </button>
           </nav>
 
@@ -171,8 +171,8 @@ export function ProfileDashboard({
                   <button
                     type="button"
                     onClick={() => setShowAvatarDrawer((v) => !v)}
-                    title="Change profile picture"
-                    aria-label="Change profile picture"
+                    title="Pick a new chess alter ego"
+                    aria-label="Change Avatar"
                     className="relative group cursor-pointer focus:outline-none"
                   >
                     <PlayerAvatar avatarValue={avatarSource} displayName={displayName} size="lg" />
@@ -228,7 +228,7 @@ export function ProfileDashboard({
                     onClick={() => setShowAvatarDrawer((v) => !v)}
                     className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-700 hover:border-[#F97316] dark:bg-[#1A1A20] dark:border-[#2A2A34] dark:text-[#D4D4D8] dark:hover:text-white cursor-pointer"
                   >
-                    Avatar
+                    Change Avatar
                   </button>
                   <button
                     type="button"
@@ -246,7 +246,7 @@ export function ProfileDashboard({
               {showAvatarDrawer && (
                 <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#18181F] dark:border-[#292935] space-y-2">
                   <span className="block text-[11px] font-semibold text-zinc-600 dark:text-[#A1A1AA]">
-                    Pick Profile Picture
+                    Choose Your Chess Face
                   </span>
                   <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                     {CHESS_AVATARS.map((av) => {
@@ -313,7 +313,7 @@ export function ProfileDashboard({
               <div className="mt-4">
                 <div className="text-sm font-bold">Play Coach</div>
                 <div className="text-xs text-black/80 font-medium">
-                  Live move symbols &amp; tips
+                  Live feedback. Fewer “oh no” moments.
                 </div>
               </div>
             </button>
@@ -329,7 +329,7 @@ export function ProfileDashboard({
                   Play a Friend
                 </div>
                 <div className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                  Invite link &amp; clocks
+                  Send a link. Settle the score.
                 </div>
               </div>
             </button>
@@ -342,10 +342,10 @@ export function ProfileDashboard({
               <Sliders className="w-5 h-5 text-[#FB923C]" />
               <div className="mt-4">
                 <div className="text-sm font-semibold text-zinc-900 dark:text-white">
-                  Custom Challenge
+                  Custom Match
                 </div>
                 <div className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                  Side, clock &amp; FEN
+                  Pick your side, clock &amp; starting position.
                 </div>
               </div>
             </button>
@@ -358,10 +358,10 @@ export function ProfileDashboard({
               >
                 <div>
                   <div className="text-xs font-semibold text-zinc-900 dark:text-white">
-                    Analysis Board
+                    Analysis Lab
                   </div>
                   <div className="text-[11px] text-zinc-500 dark:text-[#8E8E98]">
-                    Stockfish Multi-PV
+                    Stockfish has thoughts.
                   </div>
                 </div>
                 <Cpu className="w-4 h-4 text-[#F97316] shrink-0" />
@@ -377,7 +377,7 @@ export function ProfileDashboard({
                     Pass &amp; Play
                   </div>
                   <div className="text-[11px] text-zinc-500 dark:text-[#8E8E98]">
-                    2 players local
+                    Two players. One screen. No excuses.
                   </div>
                 </div>
                 <Swords className="w-4 h-4 text-[#FB923C] shrink-0" />
@@ -391,10 +391,10 @@ export function ProfileDashboard({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
-                Play With Coach
+                Meet Your Pawn Whisperer
               </h2>
               <p className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                Choose your level for live Chess.com-style move classifications (!!, !, ★, ?!, ?, ??) and coaching tips.
+                Play a game and get live move ratings, friendly tips, and the occasional “we should talk about that move.”
               </p>
             </div>
             <button
@@ -402,7 +402,7 @@ export function ProfileDashboard({
               onClick={onOpenCoachSetup}
               className="text-xs font-semibold text-[#EA580C] dark:text-[#F97316] hover:underline cursor-pointer"
             >
-              Custom Coach Setup →
+              Set Up Your Coach →
             </button>
           </div>
 
@@ -431,7 +431,7 @@ export function ProfileDashboard({
                   </p>
                 </div>
                 <div className="mt-3 text-xs font-semibold text-[#EA580C] dark:text-[#F97316]">
-                  Start {tier.name} Coach →
+                  Play with {tier.name} Coach →
                 </div>
               </button>
             ))}
@@ -443,10 +443,10 @@ export function ProfileDashboard({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
-                Challenge Master Bots
+                Meet Your Opponents
               </h2>
               <p className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                Pick a Chess.com-style personality like Magnus or Speedy Naka, or tune Stockfish manually.
+                From “still learning the horsey moves” to “does this bot ever sleep?”, pick a personality or tune Stockfish yourself.
               </p>
             </div>
           </div>
@@ -490,7 +490,7 @@ export function ProfileDashboard({
                     </p>
                   </div>
                   <div className="mt-4 text-xs font-semibold text-[#EA580C] dark:text-[#F97316]">
-                    Play {bot.name} →
+                    Challenge {bot.name} →
                   </div>
                 </button>
               );
@@ -501,7 +501,7 @@ export function ProfileDashboard({
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-zinc-900 dark:text-white">
-                    Custom Bot
+                    Build Your Own Bot
                   </span>
                   <span className="font-mono text-xs font-bold text-[#EA580C] dark:text-[#F97316] tabular-nums">
                     {customElo} Elo
@@ -550,7 +550,7 @@ export function ProfileDashboard({
                 onClick={() => onPlayBot(createCustomBot(customSkill, customDepth))}
                 className="w-full py-2 rounded-lg bg-[#F97316] text-black text-xs font-bold hover:bg-[#FB923C] transition-colors cursor-pointer"
               >
-                Play Custom ({customElo})
+                Challenge Custom Bot ({customElo})
               </button>
             </div>
           </div>
@@ -561,7 +561,7 @@ export function ProfileDashboard({
           <div className="bg-white border border-zinc-200 dark:bg-[#131317] dark:border-[#24242C] rounded-2xl p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white">
-                Friend Rooms
+                The Hangout
               </h3>
               <button
                 type="button"
@@ -574,18 +574,18 @@ export function ProfileDashboard({
 
             {!user ? (
               <div className="py-5 text-xs text-zinc-500 dark:text-[#8E8E98] space-y-2">
-                <p>Connect Google to host invite-only live rooms with synced clocks.</p>
+                <p>Connect Google to host invite-only rooms, sync clocks, and keep your games together.</p>
                 <button
                   type="button"
                   onClick={onGoogleSignIn}
                   className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900 font-medium hover:border-[#F97316]/60 dark:bg-[#1C1C24] dark:border-[#2D2D38] dark:text-white cursor-pointer"
                 >
-                  Login with Google
+                  Sign in with Google
                 </button>
               </div>
             ) : userGames.length === 0 ? (
               <p className="py-5 text-xs text-zinc-500 dark:text-[#8E8E98]">
-                No active friend rooms yet. Create an invite code to start playing.
+                No one's made a move yet. Create a room and send your friends an invitation to the pawn-derful chaos.
               </p>
             ) : (
               <div className="space-y-2 max-h-52 overflow-y-auto">
@@ -610,7 +610,7 @@ export function ProfileDashboard({
                         </div>
                       </div>
                       <span className="text-xs text-[#EA580C] dark:text-[#F97316] font-semibold">
-                        Open
+                        Open Room
                       </span>
                     </button>
                   );
@@ -623,14 +623,14 @@ export function ProfileDashboard({
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <History className="w-4 h-4 text-[#F97316]" />
-                Recent Games
+                Recent Rumbles
               </h3>
-              <span className="text-xs text-zinc-500 dark:text-[#8E8E98]">Click to analyze</span>
+              <span className="text-xs text-zinc-500 dark:text-[#8E8E98]">Pick a game to review</span>
             </div>
 
             {recentHistory.length === 0 ? (
               <p className="py-5 text-xs text-zinc-500 dark:text-[#8E8E98]">
-                Finish a game against Coach, Magnus, or a friend to run a Stockfish Game Review here.
+                No games in the history books yet. Finish a match with Coach, a bot, or a friend and your recap will show up here.
               </p>
             ) : (
               <div className="space-y-2 max-h-52 overflow-y-auto">
@@ -650,7 +650,7 @@ export function ProfileDashboard({
                       </div>
                     </div>
                     <span className="text-xs text-[#EA580C] dark:text-[#FB923C] font-medium">
-                      Analyze
+                      Review
                     </span>
                   </button>
                 ))}

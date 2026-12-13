@@ -118,17 +118,17 @@ export function generateCoachFeedback(params: {
 
   switch (classification) {
     case 'brilliant':
-      return `${playedSan} is Brilliant! A sharp, high-impact sacrifice that powers your initiative.`;
+      return `${playedSan} is brilliant! A bold sacrifice that gives your position some serious main-character energy.`;
     case 'great':
-      return `${playedSan} is a Great move! You found a crucial turning point in the position.`;
+      return `${playedSan} is a great move! You spotted an important turning point. The board approves.`;
     case 'best':
-      return `${playedSan} is the Best engine move—keeping maximum control.`;
+      return `${playedSan} is the engine's best move. Maximum control, minimum drama.`;
     case 'excellent':
-      return `${playedSan} is Excellent—nearly identical to Stockfish's top choice.`;
+      return `${playedSan} is excellent—almost exactly what Stockfish had in mind. Great minds think alike.`;
     case 'good':
       return moverAhead
-        ? `${playedSan} is a solid Good move that maintains your edge.`
-        : `${playedSan} is a steady Good move keeping the position playable.${altHint}`;
+        ? `${playedSan} is a good, solid move that keeps your position in the game.`
+        : `${playedSan} is a steady move. Best was ${bestMoveSan}, but this keeps things playable.`;
     case 'inaccuracy':
       return `${playedSan} is an Inaccuracy—lets a bit of tension slip.${altHint}`;
     case 'mistake':

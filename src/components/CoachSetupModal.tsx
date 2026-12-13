@@ -64,10 +64,10 @@ export function CoachSetupModal({
                 id="coach-setup-title"
                 className="font-display text-lg font-bold text-zinc-900 dark:text-white"
               >
-                Play with Coach
+                Set Up Your Coach
               </h2>
               <p className="text-[11px] text-zinc-500 dark:text-[#8E8E98]">
-                Live move feedback, hints, takebacks, and classification badges
+                Live move feedback, helpful hints, takebacks, and those all-important “aha!” moments.
               </p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export function CoachSetupModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <span className="block text-xs font-semibold text-zinc-600 dark:text-[#A1A1AA]">
-                Play As
+                Choose Your Side
               </span>
               <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-100 border border-zinc-200 dark:bg-[#18181E] dark:border-[#26262E]">
                 {(
@@ -154,7 +154,7 @@ export function CoachSetupModal({
                 htmlFor="coach-tc"
                 className="block text-xs font-semibold text-zinc-600 dark:text-[#A1A1AA]"
               >
-                Time Control
+                Pick a Time Control
               </label>
               <select
                 id="coach-tc"
@@ -184,7 +184,7 @@ export function CoachSetupModal({
             type="submit"
             className="px-5 py-2.5 rounded-xl bg-[#F97316] text-black text-xs font-bold hover:bg-[#FB923C] transition-colors cursor-pointer"
           >
-            Start Coach Session
+            Start Coaching
           </button>
         </div>
       </form>

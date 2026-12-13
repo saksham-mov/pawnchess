@@ -75,7 +75,7 @@ export function PlayerBar({
             )}
             {isActiveTurn && (
               <span className="text-[11px] font-medium text-[#EA580C] dark:text-[#FB923C] whitespace-nowrap shrink-0">
-                {isThinking ? 'Thinking' : 'To move'}
+                {isThinking ? 'Thinking...' : 'Your move'}
               </span>
             )}
           </div>

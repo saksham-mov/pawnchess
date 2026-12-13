@@ -151,7 +151,7 @@ export function SidebarPanel({
   const handleImportSubmit = () => {
     const res = onImportFenOrPgn(importText);
     if (!res.ok) {
-      setImportError(res.error || 'Could not parse FEN or PGN.');
+      setImportError(res.error || "That notation doesn't look valid. Check it and try again.");
     } else {
       setImportError('');
       setShowImport(false);
@@ -323,7 +323,7 @@ export function SidebarPanel({
             <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#181820] dark:border-[#292934] space-y-2">
               {coachEvaluating ? (
                 <p className="text-xs text-zinc-500 dark:text-[#A1A1AA]">
-                  Coach is evaluating your move...
+                  Coach is thinking about that move...
                 </p>
               ) : latestHumanMoveWithReview?.review ? (
                 <>
@@ -362,7 +362,7 @@ export function SidebarPanel({
                 </>
               ) : (
                 <p className="text-xs text-zinc-600 dark:text-[#A1A1AA] leading-snug">
-                  {selectedCoachTier.guidanceNote} Play a move to receive instant move symbols and feedback.
+                  {selectedCoachTier.guidanceNote} Make your move and I'll give you instant feedback. No judgement. Mostly.
                 </p>
               )}
 
@@ -374,7 +374,7 @@ export function SidebarPanel({
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-medium text-zinc-800 hover:border-[#F97316] dark:bg-[#111116] dark:border-[#2C2C36] dark:text-[#E4E4E7] cursor-pointer"
                   >
                     <Lightbulb className="w-3.5 h-3.5 text-[#F97316]" />
-                    Coach Hint
+                    Give Me a Hint
                   </button>
                   <button
                     type="button"
@@ -383,7 +383,7 @@ export function SidebarPanel({
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-medium text-zinc-800 hover:border-[#F97316] disabled:opacity-40 dark:bg-[#111116] dark:border-[#2C2C36] dark:text-[#E4E4E7] cursor-pointer"
                   >
                     <Undo2 className="w-3.5 h-3.5 text-[#FB923C]" />
-                    Take Back
+                    Undo That Move
                   </button>
                 </div>
               )}
@@ -412,12 +412,12 @@ export function SidebarPanel({
                     {inviteCopied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#F97316]" />
-                        Copied Link
+                        Link Copied!
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 text-[#FB923C]" />
-                        Copy Invite
+                        Copy Invite Link
                       </>
                     )}
                   </button>
@@ -425,11 +425,11 @@ export function SidebarPanel({
 
                 {friendGame.status === 'waiting' && (
                   <p className="text-xs text-zinc-600 dark:text-[#A1A1AA]">
-                    Waiting for your friend to join with code{' '}
+                    Room ready! Share the code{' '}
                     <span className="font-mono text-zinc-900 dark:text-white">
                       {friendGame.code}
                     </span>
-                    .
+                     and your opponent can join the fun.
                   </p>
                 )}
 
@@ -438,7 +438,7 @@ export function SidebarPanel({
                   friendGame.drawOfferBy !== myFriendColor && (
                     <div className="p-2.5 rounded-lg bg-orange-50 border border-[#F97316]/50 dark:bg-[#1C1917] flex items-center justify-between gap-2">
                       <span className="text-xs text-orange-900 dark:text-[#FED7AA]">
-                        Opponent offered a draw
+                        Your opponent offers a draw. Call it a day?
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -446,7 +446,7 @@ export function SidebarPanel({
                           onClick={onAcceptDraw}
                           className="px-2.5 py-1 rounded-md bg-[#F97316] text-black text-xs font-semibold cursor-pointer"
                         >
-                          Accept
+                          Accept Draw
                         </button>
                         <button
                           type="button"
@@ -462,7 +462,7 @@ export function SidebarPanel({
             ) : (
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs text-zinc-600 dark:text-[#A1A1AA]">
-                  Create or join an invite room to play friends in real time.
+                  Create a room or join a friend's game to get the match started.
                 </p>
                 <button
                   type="button"
@@ -483,7 +483,7 @@ export function SidebarPanel({
                 Pass &amp; Play
               </div>
               <div className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                Offline 2-player board
+                Local two-player showdown
               </div>
             </div>
             <select
@@ -506,10 +506,10 @@ export function SidebarPanel({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-sm font-semibold text-zinc-900 dark:text-white">
-                  Analysis Board
+                  Analysis Lab
                 </div>
                 <div className="text-xs text-zinc-500 dark:text-[#8E8E98]">
-                  Free move exploration &amp; Stockfish
+                  Explore positions. Test ideas. Blame the engine.
                 </div>
               </div>
               <button
@@ -527,7 +527,7 @@ export function SidebarPanel({
                 <textarea
                   value={importText}
                   onChange={(e) => setImportText(e.target.value)}
-                  placeholder="Paste FEN or PGN moves..."
+                  placeholder="Paste FEN or PGN notation here..."
                   rows={3}
                   className="w-full rounded-lg bg-zinc-50 border border-zinc-300 px-2.5 py-2 text-xs font-mono text-zinc-900 placeholder-zinc-400 dark:bg-[#0E0E11] dark:border-[#2A2A34] dark:text-white dark:placeholder-[#52525B] focus:outline-none focus:border-[#F97316]"
                 />
@@ -603,7 +603,7 @@ export function SidebarPanel({
                       : 'bg-zinc-200 text-zinc-600 dark:bg-[#191920] dark:text-[#8E8E98] dark:hover:text-white'
                   }`}
                 >
-                  Arrow {showBestMoveArrow ? 'On' : 'Off'}
+                  {showBestMoveArrow ? 'Hide Best-Move Arrow' : 'Show Best-Move Arrow'}
                 </button>
               )}
               <button
@@ -616,7 +616,7 @@ export function SidebarPanel({
                     : 'bg-zinc-200 text-zinc-800 hover:bg-zinc-300 dark:bg-[#1E1E26] dark:text-[#D4D4D8] dark:hover:text-white'
                 }`}
               >
-                {analysisEnabled ? 'On' : 'Analyze'}
+                {analysisEnabled ? 'Analysis On' : 'Start Analysis'}
               </button>
             </div>
           </div>
@@ -625,7 +625,7 @@ export function SidebarPanel({
             <div className="space-y-1.5" data-testid="engine-lines">
               {engineLines.length === 0 ? (
                 <div className="text-xs text-zinc-500 dark:text-[#71717A] py-1">
-                  Evaluating position...
+                  Stockfish is crunching the position...
                 </div>
               ) : (
                 engineLines.slice(0, 3).map((line) => {
@@ -664,8 +664,8 @@ export function SidebarPanel({
         </div>
       ) : (
         <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-[#22222A] bg-zinc-50 dark:bg-[#101014] text-xs text-zinc-500 dark:text-[#8E8E98] flex items-center justify-between">
-          <span>Engine disabled during live friend game</span>
-          <span className="font-mono text-[11px]">Fair Play</span>
+          <span>Engine analysis is off during live friend matches.</span>
+          <span className="font-mono text-[11px]">Fair Play First</span>
         </div>
       )}
 
@@ -676,7 +676,7 @@ export function SidebarPanel({
       >
         {movePairs.length === 0 ? (
           <div className="h-full flex items-center justify-center text-xs text-zinc-400 dark:text-[#71717A] py-8">
-            Make a move to begin notation
+            The board is yours. Make the first move.
           </div>
         ) : (
           <div className="space-y-0.5">
@@ -767,14 +767,14 @@ export function SidebarPanel({
           data-testid="preview-banner"
         >
           <span className="text-orange-900 dark:text-[#FED7AA] font-medium">
-            Viewing move {viewPly}/{moves.length} (game unchanged)
+            Viewing move {viewPly}/{moves.length} — the live game is unchanged.
           </span>
           <button
             type="button"
             onClick={() => onJumpToPly(moves.length)}
             className="px-2 py-0.5 rounded bg-[#F97316] text-black font-bold text-[11px] hover:bg-[#FB923C] cursor-pointer"
           >
-            Back to Live
+            Back to Live Game
           </button>
         </div>
       )}
@@ -785,7 +785,7 @@ export function SidebarPanel({
           <button
             type="button"
             aria-label="First move"
-            title="Start position"
+            title="Back to the starting position"
             onClick={() => onJumpToPly(0)}
             disabled={viewPly === 0}
             className="p-1.5 rounded-md text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#1E1E26] disabled:opacity-30 cursor-pointer"
@@ -830,14 +830,14 @@ export function SidebarPanel({
             onClick={() => handleCopy('pgn', currentPgn || moves.map((m) => m.san).join(' '))}
             className="px-2 py-1 rounded-md bg-white border border-zinc-200 text-[11px] font-mono text-zinc-600 hover:text-zinc-950 dark:bg-[#1A1A20] dark:border-[#26262E] dark:text-[#A1A1AA] dark:hover:text-white cursor-pointer"
           >
-            {copiedType === 'pgn' ? 'Copied' : 'PGN'}
+            {copiedType === 'pgn' ? 'Copied!' : 'Copy PGN'}
           </button>
           <button
             type="button"
             onClick={() => handleCopy('fen', currentFen)}
             className="px-2 py-1 rounded-md bg-white border border-zinc-200 text-[11px] font-mono text-zinc-600 hover:text-zinc-950 dark:bg-[#1A1A20] dark:border-[#26262E] dark:text-[#A1A1AA] dark:hover:text-white cursor-pointer"
           >
-            {copiedType === 'fen' ? 'Copied' : 'FEN'}
+            {copiedType === 'fen' ? 'Copied!' : 'Copy FEN'}
           </button>
         </div>
       </div>

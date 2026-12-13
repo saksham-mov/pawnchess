@@ -54,7 +54,7 @@ export async function ensureUserProfile(
         draws: existing.draws ?? 0,
         experienceLevel: existing.experienceLevel ?? 'casual',
         favoriteStyle: existing.favoriteStyle ?? 'Sharp 1. e4',
-        preferredPace: existing.preferredPace ?? 'Blitz 3 | 2',
+        preferredPace: existing.preferredPace ?? 'Blitz 3+2',
         onboarded: existing.onboarded ?? false,
         createdAt: existing.createdAt,
         updatedAt: existing.updatedAt,
@@ -80,7 +80,7 @@ export async function ensureUserProfile(
         0,
         BLUEPRINT_LIMITS.FAVORITE_STYLE_MAX,
       ),
-      preferredPace: (defaults?.preferredPace || 'Blitz 3 | 2').slice(
+      preferredPace: (defaults?.preferredPace || 'Blitz 3+2').slice(
         0,
         BLUEPRINT_LIMITS.PREFERRED_PACE_MAX,
       ),

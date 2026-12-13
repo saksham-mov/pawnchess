@@ -21,12 +21,12 @@ export function BrandMark({ compact = false }: BrandMarkProps) {
 export function experienceLabel(level: ExperienceLevel): string {
   switch (level) {
     case 'beginner':
-      return 'New to Chess';
+      return 'Fresh off the Opening';
     case 'casual':
       return 'Weekend Blitzer';
     case 'tactician':
-      return 'Club Tactician';
+      return 'Club-Level Schemer';
     case 'master':
-      return 'Endgame Grinder';
+      return 'Endgame Enthusiast';
   }
 }

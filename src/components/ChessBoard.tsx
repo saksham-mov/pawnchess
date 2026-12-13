@@ -285,7 +285,7 @@ export function ChessBoard({
         <div className="absolute inset-0 z-30 bg-black/75 flex items-center justify-center p-4">
           <div className="bg-[#15151A] border border-[#2C2C35] rounded-xl p-4 space-y-3 shadow-2xl">
             <p className="text-xs font-medium text-[#A1A1AA] text-center">
-              Choose promotion piece
+              Promote your pawn
             </p>
             <div className="grid grid-cols-4 gap-2">
               {(['q', 'r', 'b', 'n'] as const).map((pieceType) => (

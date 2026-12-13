@@ -1119,7 +1119,7 @@ export default function App() {
           username: 'Guest',
           experienceLevel: 'casual',
           favoriteStyle: 'Sharp 1. e4',
-          preferredPace: 'Blitz 3 | 2',
+          preferredPace: 'Blitz 3+2',
           avatarId: selectedAvatarId,
         };
     setOnboarding(guestProfile);
@@ -1133,7 +1133,7 @@ export default function App() {
         username: nextName,
         experienceLevel: 'casual',
         favoriteStyle: 'Sharp 1. e4',
-        preferredPace: 'Blitz 3 | 2',
+        preferredPace: 'Blitz 3+2',
       }),
       username: nextName,
       avatarId: selectedAvatarId,
@@ -1161,7 +1161,7 @@ export default function App() {
       }
     } catch (err) {
       setAuthError(
-        err instanceof Error ? err.message : 'Google sign-in was cancelled or blocked.',
+        err instanceof Error ? err.message : "Google sign-in didn't stick. No worries—give it another go.",
       );
     } finally {
       setAuthBusy(false);
@@ -1401,7 +1401,7 @@ export default function App() {
     username: profile?.displayName || 'Player',
     experienceLevel: 'casual',
     favoriteStyle: 'Sharp 1. e4',
-    preferredPace: 'Blitz 3 | 2',
+    preferredPace: 'Blitz 3+2',
     avatarId: selectedAvatarId,
   };
 
@@ -1561,7 +1561,7 @@ export default function App() {
                 { id: 'ai', label: 'Bots & AI', icon: Bot },
                 { id: 'coach', label: 'Play Coach', icon: GraduationCap },
                 { id: 'friend', label: 'Friends', icon: Users },
-                { id: 'analysis', label: 'Analysis', icon: Cpu },
+                { id: 'analysis', label: 'Analysis Lab', icon: Cpu },
                 { id: 'local', label: 'Pass & Play', icon: Swords },
               ] as const
             ).map((item) => {
@@ -1598,7 +1598,7 @@ export default function App() {
               className="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-[#191920] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sliders className="w-4 h-4 shrink-0 text-[#F97316]" />
-              <span>Custom</span>
+              <span>Custom Match</span>
             </button>
           </nav>
 
@@ -1607,7 +1607,7 @@ export default function App() {
             <ThemeToggleButton themeMode={themeMode} onToggle={toggleThemeMode} compact />
             <button
               type="button"
-              aria-label="Custom Challenge mobile"
+              aria-label="Custom Match"
               onClick={() => setCustomChallengeOpen(true)}
               className="p-2 rounded-lg bg-zinc-100 border border-zinc-200 text-[#F97316] hover:text-zinc-950 dark:bg-[#18181E] dark:border-[#26262E] dark:text-[#FB923C] dark:hover:text-white cursor-pointer"
             >
@@ -1615,7 +1615,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              aria-label="Flip board mobile"
+              aria-label="Flip board"
               onClick={() => setFlipped((f) => !f)}
               className="p-2 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-950 dark:bg-[#18181E] dark:border-[#26262E] dark:text-[#D4D4D8] dark:hover:text-white cursor-pointer"
             >
@@ -1631,7 +1631,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              aria-label="Board theme mobile"
+              aria-label="Change board theme"
               onClick={() => setShowThemeMenu((v) => !v)}
               className="p-2 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-950 dark:bg-[#18181E] dark:border-[#26262E] dark:text-[#D4D4D8] dark:hover:text-white cursor-pointer"
             >
@@ -1676,7 +1676,7 @@ export default function App() {
               { id: 'coach', label: 'Coach' },
               { id: 'friend', label: 'Friends' },
               { id: 'analysis', label: 'Analysis' },
-              { id: 'local', label: 'Local' },
+              { id: 'local', label: 'Pass & Play' },
             ] as const
           ).map((item) => {
             const active = mode === item.id;
@@ -1713,7 +1713,7 @@ export default function App() {
             <button
               type="button"
               aria-label="Flip board"
-              title="Flip board (F)"
+              title="Flip Board"
               onClick={() => setFlipped((f) => !f)}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-zinc-100 border border-zinc-200 text-xs text-zinc-700 hover:text-zinc-950 hover:border-[#F97316]/50 dark:bg-[#18181E] dark:border-[#26262E] dark:text-[#D4D4D8] dark:hover:text-white cursor-pointer"
             >
